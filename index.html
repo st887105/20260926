@@ -257,7 +257,7 @@ textarea.field{resize:vertical;line-height:1.7}
     <div class="flex items-center justify-between gap-3 flex-wrap">
       <div class="flex items-center gap-3">
         <div class="brand-mark">車城</div>
-        <button id="versionBadge" class="version-badge" onclick="openChangelog()">v1.5</button>
+        <button id="versionBadge" class="version-badge" onclick="openChangelog()">v1.6</button>
       </div>
       <div class="flex items-center gap-2">
         <button id="logoutBtn" class="header-btn hidden" onclick="logout()">登出</button>
@@ -442,27 +442,38 @@ textarea.field{resize:vertical;line-height:1.7}
           <li>按播放聽聽看。不滿意可以按「↻ 重新生成」，最後選一首最喜歡的。</li>
           <li>播放器左上角第一個按鈕是「<span class="font-bold">字幕</span>」，先按它<span class="font-bold text-seal">打開字幕</span>，畫面下方會出現歌詞。</li>
           <li>按「<span class="font-bold">↓ 下載</span>」，選擇<span class="font-bold text-seal">影片</span>格式，存到電腦。</li>
-          <li>回到本頁，在下方「上傳作品影片」選擇剛剛下載的影片檔，按「上傳作品」繳交。</li>
+          <li>回到本頁，在下方「① 上傳作品影片」選擇剛剛下載的影片檔，按「上傳作品」。</li>
+          <li>回到 Gemini 分享這段對話，把連結貼到下方「② Gemini 對話分享連結」（做法見下方說明）。</li>
         </ol>
       </div>
 
       <div class="flex flex-wrap gap-2 mt-3">
         <a class="btn btn-primary btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="text-decoration:none">開啟 Gemini ↗</a>
-        <a id="pblLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener" style="text-decoration:none">PBL 專題課程網站 ↗</a>
       </div>
 
       <div class="bg-sea-50 rounded-lg p-4 mt-6">
         <h3 class="font-bold mb-2">🎧 繳交你的 AI 校歌</h3>
-        <h3 class="font-bold mb-2">💾 上傳作品影片（必繳）</h3>
+        <p class="text-sm mb-3">下面 <span class="font-bold text-seal">兩項都要完成</span> 才能過關。</p>
+        <h3 class="font-bold mb-2">① 💾 上傳作品影片（必填）</h3>
         <div class="upload-drop">
           <input id="songFile" type="file" accept="video/*,.mp4,.webm,.mov">
-          <p class="hint mt-2">選擇從 Gemini 下載、<span class="font-bold">有打開字幕</span>的影片檔（mp4、webm、mov），最大 20MB；重新上傳會取代舊檔。上傳的影片會放上成果展示網站。</p>
+          <p class="hint mt-2">選擇從 Gemini 下載、<span class="font-bold">有打開字幕</span>的影片檔（mp4、webm、mov），最大 20MB。上傳的影片會放上成果展示網站。<br>想換一首？重新選擇檔案後按「🔄 重新上傳」，<span class="font-bold">會覆蓋原本上傳的影片</span>。</p>
           <div class="progress progress-lg mt-2 hidden" id="uploadBarWrap"><span id="uploadBar" style="width:0%"></span></div>
           <p id="uploadStatus" class="text-sm mt-2"></p>
           <button id="uploadBtn" class="btn btn-primary btn-sm mt-2" onclick="uploadSongFile(this)">⬆️ 上傳作品</button>
         </div>
-        <label class="label text-sm mt-4" for="songUrl">Gemini 分享連結（選填）</label>
-        <input id="songUrl" class="field" inputmode="url" placeholder="https://g.co/gemini/share/...（Gemini 的分享連結）">
+
+        <h3 class="font-bold mt-6 mb-2">② 🔗 Gemini 對話分享連結（必填）</h3>
+        <div class="bg-white rounded p-3 border text-sm mb-2">
+          <p class="font-bold mb-1">怎麼分享 Gemini 對話？</p>
+          <ol class="flex flex-col gap-1" style="padding-left:1.4em;list-style:decimal">
+            <li>在 Gemini 生成歌曲的那段對話，按右上角的「<span class="font-bold">分享</span>」按鈕（或對話標題旁「⋮」選單裡的「分享對話」）。</li>
+            <li>出現「<span class="font-bold">可分享的公開連結</span>」視窗後，按藍色的「<span class="font-bold">複製連結</span>」。</li>
+            <li>回到本頁，點一下下面的框，按 Ctrl+V 貼上。</li>
+          </ol>
+          <p class="hint mt-1">連結長得像 https://share.gemini.google/YpaB9tNZCqJb。不要按 LinkedIn、Facebook、X、Reddit 這些按鈕。</p>
+        </div>
+        <input id="songUrl" class="field" inputmode="url" placeholder="https://share.gemini.google/...">
       </div>
 
       <div class="flex justify-between gap-2 mt-6">
@@ -607,8 +618,9 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxrRJ3sTzMiHtbO
 const GAS_URL = DEFAULT_GAS_URL.replace(/^https:\/\/script\.google\.com\/a\/macros\/[^/]+\/s\//, 'https://script.google.com/macros/s/');
 const PBL_SITE_URL = 'https://sites.google.com/cces.ptc.edu.tw/cces10801/%E9%A6%96%E9%A0%81/%E8%BB%8A%E5%9F%8E%E5%9C%8B%E5%B0%8Fpbl%E5%B0%88%E9%A1%8C%E8%AA%B2%E7%A8%8B/%E8%BB%8A%E5%9F%8E%E5%9C%8B%E5%B0%8Fpbl%E5%B0%88%E9%A1%8C%E8%AA%B2%E7%A8%8B-%E7%94%A8suno-ai-%E6%94%B9%E7%B7%A8%E8%BB%8A%E5%9F%8E%E5%9C%8B%E5%B0%8F%E6%A0%A1%E6%AD%8C?authuser=0';
 
-const APP_VERSION = 'v1.5';
+const APP_VERSION = 'v1.6';
 const CHANGELOG = [
+  { version: 'v1.6', date: '2026-10-17', desc: '第三關繳交兩項皆必填：作品影片＋Gemini 對話分享連結（驗證 share.gemini.google 等格式）；新增「怎麼分享 Gemini 對話」三步驟說明；已上傳者按鈕改為「重新上傳（覆蓋原本的影片）」並先確認，上傳後清空選檔；移除 PBL 專題課程網站連結。' },
   { version: 'v1.5', date: '2026-10-17', desc: '第三關改回 Gemini 音樂創作（Gemini 已可生成人聲）：介紹三個必設定——長度「簡短」、人聲「自訂」、類型自選；指令產生器改為一段中文 Gemini 指令（含歌名、曲風、心情、演唱、樂器與歌詞）；新增 8 步驟說明，含生成後打開字幕、下載成影片；第三關改為必須上傳作品影片（mp4／webm／mov）才能過關，Gemini 分享連結改為選填。' },
   { version: 'v1.4.1', date: '2026-10-04', desc: '依 Suno 實測修正步驟：生成約 30 秒、每次出現 4 首（2 首 V6-MINI 完整版約 1 分鐘＋2 首 V6 PREVIEW 付費試聽），提醒只選 V6-MINI；貼上前先點欄位以免觸發快捷鍵跳頁；「⋯」選單確認有 Download 與 Share，提醒不要按 Publish；分享連結範例改為 suno.com/song/…。' },
   { version: 'v1.4', date: '2026-10-04', desc: '改回使用 Suno 生成歌曲（Gemini 無法生成人聲）：第三關改為「Suno 貼上包」，自動產生 Lyrics（段落標籤轉為 Suno 格式）、英文 Styles、Song Title 三個複製區，並依「誰來唱」提示 More Options 的 Vocal Gender；新增依 Suno Advanced 模式實際介面整理的 9 步驟；歌名欄移到產生指令前；頁尾署名更新。' },
@@ -998,12 +1010,17 @@ function finishStep2(btn) {
   buildPrompt();
   advance(3, btn);
 }
+// Gemini 對話分享連結格式（新版 share.gemini.google，舊版 g.co/gemini/share、gemini.google.com/share）
+function isGeminiShareUrl(u) {
+  return /^https:\/\/(share\.gemini\.google\/|g\.co\/gemini\/share\/|gemini\.google\.com\/share\/)[\w-]+/i.test(String(u || '').trim());
+}
 function finishStep3(btn) {
   if (!quizPassed.quiz2) { showToast('先答對上面的小測驗喔', 'error'); return; }
   if (textLen('songTitle') < 1) { showToast('請在 ⑤ 幫你的 AI 校歌取個歌名', 'error'); return; }
+  if (!(currentStudent && currentStudent.songFileUrl)) { showToast('① 請先上傳 Gemini 下載的作品影片', 'error'); return; }
   const url = $('songUrl').value.trim();
-  if (url && !safeUrl(url)) { showToast('分享連結要以 https:// 開頭', 'error'); return; }
-  if (!(currentStudent && currentStudent.songFileUrl)) { showToast('請先上傳 Gemini 下載的作品影片再過關', 'error'); return; }
+  if (!url) { showToast('② 請貼上 Gemini 對話分享連結', 'error'); $('songUrl').focus(); return; }
+  if (!isGeminiShareUrl(url)) { showToast('② 連結格式不對，請貼上 https://share.gemini.google/… 的分享連結', 'error'); $('songUrl').focus(); return; }
   advance(4, btn);
 }
 function finishStep4(btn) {
@@ -1204,10 +1221,13 @@ function renderSongPreview() {
 }
 function renderUploadStatus() {
   const st = $('uploadStatus');
+  const btn = $('uploadBtn');
   if (currentStudent && currentStudent.songFileUrl) {
-    st.innerHTML = `✅ 已上傳：${escapeHtml(currentStudent.songFileName || '作品檔')}　<a href="${escapeHtml(safeUrl(currentStudent.songFileUrl))}" target="_blank" rel="noopener">試聽</a>`;
+    st.innerHTML = `✅ 已上傳：${escapeHtml(currentStudent.songFileName || '作品影片')}　<a href="${escapeHtml(safeUrl(currentStudent.songFileUrl))}" target="_blank" rel="noopener">觀看</a>`;
+    if (btn && !btn.disabled) btn.innerHTML = '🔄 重新上傳（覆蓋原本的影片）';
   } else {
-    st.textContent = '尚未上傳作品檔';
+    st.textContent = '尚未上傳作品影片';
+    if (btn && !btn.disabled) btn.innerHTML = '⬆️ 上傳作品';
   }
 }
 
@@ -1226,6 +1246,8 @@ async function uploadSongFile(btn) {
   if (!file) { showToast('請先選擇作品檔', 'error'); return; }
   if (!/\.(mp4|webm|mov)$/i.test(file.name)) { showToast('請上傳從 Gemini 下載的影片檔（mp4、webm、mov）', 'error'); return; }
   if (file.size > MAX_UPLOAD_MB * 1024 * 1024) { showToast(`檔案超過 ${MAX_UPLOAD_MB}MB，請重新下載較短的版本`, 'error'); return; }
+  if (currentStudent.songFileUrl &&
+      !confirm(`要用「${file.name}」覆蓋原本上傳的「${currentStudent.songFileName || '作品影片'}」嗎？\n原本的影片會被取代。`)) return;
 
   const bar = $('uploadBar');
   const setBar = pct => { bar.style.width = pct + '%'; };
@@ -1253,12 +1275,14 @@ async function uploadSongFile(btn) {
     Object.assign(currentStudent, merged.data);
     hideConnectionError();
     renderUploadStatus();
+    $('songFile').value = '';
     showToast('🎉 作品上傳成功！');
   } catch (err) {
     $('uploadStatus').textContent = '❌ ' + err.message;
     showToast(err.message, 'error');
   } finally {
     setBusy(btn, false);
+    renderUploadStatus();
     setTimeout(() => $('uploadBarWrap').classList.add('hidden'), 1500);
   }
 }
@@ -1468,7 +1492,6 @@ function exportCsv() {
 (function init() {
   renderVersion();
   renderStyleChips();
-  $('pblLink').href = PBL_SITE_URL;
   $('loginPtc').value = recall('songQuest_ptc');
   $('loginName').value = recall('songQuest_name');
   $('loginClass').value = recall('songQuest_class');
