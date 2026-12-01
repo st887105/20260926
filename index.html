@@ -356,36 +356,66 @@ textarea.field{resize:vertical;line-height:1.7}
         <div class="campus-card campus-astro">
           <span class="campus-tag" style="color:#3b4f8a">🔭 車城本校 · 天文</span>
           <div class="mt-2 mb-2" data-words="lyricAstronomy">
-            <button class="word-chip">望遠鏡</button><button class="word-chip">銀河</button><button class="word-chip">落山風</button><button class="word-chip">星座</button><button class="word-chip">月亮</button>
+            <button class="word-chip">南十字天文台</button><button class="word-chip">觀星</button><button class="word-chip">落山風</button><button class="word-chip">星座</button><button class="word-chip">月亮</button>
           </div>
-          <textarea id="lyricAstronomy" class="field" rows="4" maxlength="150" placeholder="例如：落山風吹過操場，我們架起望遠鏡，數一數車城夜空的星星，銀河就在頭頂閃亮"></textarea>
+          <textarea id="lyricAstronomy" class="field" rows="4" maxlength="150" placeholder="例如：落山風吹過操場，我們走進南十字天文台，一起觀星，數一數車城夜空的星星"></textarea>
           <div class="counter" data-for="lyricAstronomy" data-min="40" data-lyric="1"></div>
         </div>
         <div class="campus-card campus-agri">
           <span class="campus-tag" style="color:#9a7412">🌾 溫泉分校 · 食農</span>
           <div class="mt-2 mb-2" data-words="lyricFoodAgri">
-            <button class="word-chip">洋蔥</button><button class="word-chip">稻穗</button><button class="word-chip">溫泉</button><button class="word-chip">小菜園</button><button class="word-chip">汗水</button>
+            <button class="word-chip">洋蔥</button><button class="word-chip">稻穗</button><button class="word-chip">四重溪溫泉</button><button class="word-chip">食農教育</button><button class="word-chip">汗水</button>
           </div>
-          <textarea id="lyricFoodAgri" class="field" rows="4" maxlength="150" placeholder="例如：溫泉邊的小菜園，我們彎腰種下洋蔥，汗水換來圓又甜的收成"></textarea>
+          <textarea id="lyricFoodAgri" class="field" rows="4" maxlength="150" placeholder="例如：四重溪溫泉冒著白煙，食農教育讓我們彎腰種下洋蔥，汗水換來圓又甜的收成"></textarea>
           <div class="counter" data-for="lyricFoodAgri" data-min="40" data-lyric="1"></div>
         </div>
         <div class="campus-card campus-ocean">
           <span class="campus-tag" style="color:var(--sea)">🌊 射寮分校 · 海洋</span>
           <div class="mt-2 mb-2" data-words="lyricOcean">
-            <button class="word-chip">漁船</button><button class="word-chip">珊瑚</button><button class="word-chip">海浪</button><button class="word-chip">漁港</button><button class="word-chip">夕陽</button>
+            <button class="word-chip">漁船</button><button class="word-chip">海生館</button><button class="word-chip">海浪</button><button class="word-chip">漁港</button><button class="word-chip">夕陽</button>
           </div>
-          <textarea id="lyricOcean" class="field" rows="4" maxlength="150" placeholder="例如：射寮的漁船清晨出海，浪花拍著沙灘，夕陽下帶回滿滿的希望"></textarea>
+          <textarea id="lyricOcean" class="field" rows="4" maxlength="150" placeholder="例如：射寮的漁船清晨出海，海生館裡魚兒游來游去，夕陽下帶回滿滿的希望"></textarea>
           <div class="counter" data-for="lyricOcean" data-min="40" data-lyric="1"></div>
         </div>
       </div>
       <p class="hint mt-2">點上面的小詞卡可以直接加進歌詞。每區至少 40 字、最多 150 字（標點與空白不算字數）。</p>
 
+      <div class="bg-rice-50 rounded-lg p-4 mt-6">
+        <h3 class="font-bold mb-1">🗣️ 小組討論紀錄（第一關任務 C）</h3>
+        <p class="hint mb-2">這是你們第一關的討論內容，會一起放進下面的 Gemini 指令，讓 AI 知道你們想唱的家鄉故事。可以在這裡繼續補充。</p>
+        <textarea id="sceneryNotesRef" class="field" rows="4" maxlength="600" placeholder="還沒有討論紀錄，可以在這裡補寫"></textarea>
+      </div>
+
       <div class="flex items-center justify-between gap-2 flex-wrap mt-6 mb-2">
         <h3 class="text-lg font-bold">🎼 組合成完整歌詞</h3>
-        <button class="btn btn-rice btn-sm" onclick="assembleLyrics(true)">✨ 一鍵組合</button>
+        <button class="btn btn-rice btn-sm" onclick="assembleLyrics(true)">✨ 一鍵組合 Gemini 指令</button>
       </div>
-      <p class="hint mb-2">[Verse] 是主歌、[Chorus] 是副歌，AI 看得懂這些標籤。組合後可以再自己修改。<br>⏱️ 第三關在 Gemini 長度選「簡短」，大約 1 分鐘，所以完整歌詞至少要 150 字，歌才唱得完整。</p>
-      <textarea id="fullLyrics" class="field font-mono text-sm" rows="12" maxlength="1500" placeholder="按「一鍵組合」自動產生，也可以自己寫"></textarea>
+      <p class="hint mb-2">按「一鍵組合」會把 <span class="font-bold">小組討論紀錄＋天文＋食農＋海洋</span> 四個部分組成一段指令，請 Gemini 幫忙把歌詞改得更通順、更好唱。</p>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+        <h3 class="font-bold">① 🪄 歌詞潤飾指令</h3>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-primary btn-sm" onclick="copyText('lyricPrompt')">📋 複製指令</button>
+          <a class="btn btn-ghost btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="text-decoration:none">開啟 Gemini ↗</a>
+        </div>
+      </div>
+      <div id="lyricPromptView" class="prompt-box">（先寫好上面三區歌詞，再按「✨ 一鍵組合 Gemini 指令」）</div>
+      <textarea id="lyricPrompt" class="hidden"></textarea>
+
+      <div class="bg-sea-50 rounded-lg p-4 mt-4 text-sm">
+        <p class="font-bold mb-2">✏️ 到 Gemini 修改歌詞的步驟</p>
+        <ol class="flex flex-col gap-1" style="padding-left:1.4em;list-style:decimal">
+          <li>按「📋 複製指令」，再按「開啟 Gemini」，用<span class="font-bold">學校帳號</span>登入。</li>
+          <li>點一下輸入框，按 Ctrl+V 貼上，送出（這一步<span class="font-bold text-seal">不用選音樂工具</span>，一般對話就好）。</li>
+          <li>讀一讀 Gemini 改好的歌詞，不滿意可以繼續跟它說，例如「副歌再短一點」「第二段多寫一點洋蔥」。</li>
+          <li>滿意後，把整首歌詞（從 [Verse 1] 到 [Chorus] 最後一句）選起來複製。</li>
+          <li>回到本頁，貼到下方「② 貼上完整歌詞」，再自己讀一遍，檢查有沒有錯字。</li>
+        </ol>
+      </div>
+
+      <h3 class="font-bold mt-6 mb-2">② 📝 貼上完整歌詞</h3>
+      <p class="hint mb-2">[Verse] 是主歌、[Chorus] 是副歌，AI 看得懂這些標籤。<br>⏱️ 第三關在 Gemini 長度選「簡短」，大約 1 分鐘，所以完整歌詞至少要 150 字，歌才唱得完整。</p>
+      <textarea id="fullLyrics" class="field font-mono text-sm" rows="12" maxlength="1500" placeholder="把 Gemini 修改好的完整歌詞貼在這裡"></textarea>
       <div class="counter" data-for="fullLyrics" data-min="150" data-lyric="1"></div>
 
       <div class="flex justify-between gap-2 mt-6">
@@ -442,7 +472,7 @@ textarea.field{resize:vertical;line-height:1.7}
           <li>按播放聽聽看。不滿意可以按「↻ 重新生成」，最後選一首最喜歡的。</li>
           <li>播放器左上角第一個按鈕是「<span class="font-bold">字幕</span>」，先按它<span class="font-bold text-seal">打開字幕</span>，畫面下方會出現歌詞。</li>
           <li>按「<span class="font-bold">↓ 下載</span>」，選擇<span class="font-bold text-seal">影片</span>格式，存到電腦。</li>
-          <li>回到本頁，在下方「① 上傳作品影片」選擇剛剛下載的影片檔，按「上傳作品」。</li>
+          <li>到「學生作品畫廊」上傳剛剛下載的影片（做法見下方「① 上傳到學生作品畫廊」）。</li>
           <li>回到 Gemini 分享這段對話，把連結貼到下方「② Gemini 對話分享連結」（做法見下方說明）。</li>
         </ol>
       </div>
@@ -454,14 +484,24 @@ textarea.field{resize:vertical;line-height:1.7}
       <div class="bg-sea-50 rounded-lg p-4 mt-6">
         <h3 class="font-bold mb-2">🎧 繳交你的 AI 校歌</h3>
         <p class="text-sm mb-3">下面 <span class="font-bold text-seal">兩項都要完成</span> 才能過關。</p>
-        <h3 class="font-bold mb-2">① 💾 上傳作品影片（必填）</h3>
-        <div class="upload-drop">
-          <input id="songFile" type="file" accept="video/*,.mp4,.webm,.mov">
-          <p class="hint mt-2">選擇從 Gemini 下載、<span class="font-bold">有打開字幕</span>的影片檔（mp4、webm、mov），最大 20MB。上傳的影片會放上成果展示網站。<br>想換一首？重新選擇檔案後按「🔄 重新上傳」，<span class="font-bold">會覆蓋原本上傳的影片</span>。</p>
-          <div class="progress progress-lg mt-2 hidden" id="uploadBarWrap"><span id="uploadBar" style="width:0%"></span></div>
-          <p id="uploadStatus" class="text-sm mt-2"></p>
-          <button id="uploadBtn" class="btn btn-primary btn-sm mt-2" onclick="uploadSongFile(this)">⬆️ 上傳作品</button>
+        <h3 class="font-bold mb-2">① 📤 上傳到學生作品畫廊（必填）</h3>
+        <div class="bg-white rounded p-3 border text-sm mb-2">
+          <ol class="flex flex-col gap-1" style="padding-left:1.4em;list-style:decimal">
+            <li>按下方「開啟學生作品畫廊」，進入「<span class="font-bold">📤 上傳檔案</span>」頁面。</li>
+            <li>名字欄填「<span class="font-bold">班級座號＋姓名</span>」（例如 601-05 王小明）。</li>
+            <li>目標資料夾選老師指定的「<span class="font-bold text-seal">AI 校歌</span>」資料夾。</li>
+            <li>選擇從 Gemini 下載、<span class="font-bold">有打開字幕</span>的影片檔（mp4），作品說明寫上你的<span class="font-bold">歌名</span>。</li>
+            <li>按「上傳檔案」，看到上傳成功後，回到本頁勾選下面的確認框。</li>
+          </ol>
+          <p class="hint mt-1">上傳後可以到畫廊的「作品畫廊」看到你的作品，同學也能幫你按讚！</p>
         </div>
+        <div class="flex flex-wrap gap-2 mb-2">
+          <a class="btn btn-primary btn-sm" href="https://st887105.github.io/20261129/" target="_blank" rel="noopener" style="text-decoration:none">開啟學生作品畫廊 ↗</a>
+        </div>
+        <label class="consent" for="galleryUploaded">
+          <input type="checkbox" id="galleryUploaded">
+          <span class="text-sm"><span class="font-bold">我已經把作品影片上傳到學生作品畫廊</span></span>
+        </label>
 
         <h3 class="font-bold mt-6 mb-2">② 🔗 Gemini 對話分享連結（必填）</h3>
         <div class="bg-white rounded p-3 border text-sm mb-2">
@@ -503,7 +543,7 @@ textarea.field{resize:vertical;line-height:1.7}
 
       <label class="consent mt-4" for="showcaseConsent">
         <input type="checkbox" id="showcaseConsent">
-        <span class="text-sm"><span class="font-bold">我同意把作品放上成果展示網站</span><br>
+        <span class="text-sm"><span class="font-bold">我同意把歌詞與創作說明放上成果展示網站</span><br>
         展示網站只會顯示姓名遮一個字（例如 王○明）、班級、歌名、歌詞和作品，老師隨時可以下架。</span>
       </label>
 
@@ -618,8 +658,9 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxrRJ3sTzMiHtbO
 const GAS_URL = DEFAULT_GAS_URL.replace(/^https:\/\/script\.google\.com\/a\/macros\/[^/]+\/s\//, 'https://script.google.com/macros/s/');
 const PBL_SITE_URL = 'https://sites.google.com/cces.ptc.edu.tw/cces10801/%E9%A6%96%E9%A0%81/%E8%BB%8A%E5%9F%8E%E5%9C%8B%E5%B0%8Fpbl%E5%B0%88%E9%A1%8C%E8%AA%B2%E7%A8%8B/%E8%BB%8A%E5%9F%8E%E5%9C%8B%E5%B0%8Fpbl%E5%B0%88%E9%A1%8C%E8%AA%B2%E7%A8%8B-%E7%94%A8suno-ai-%E6%94%B9%E7%B7%A8%E8%BB%8A%E5%9F%8E%E5%9C%8B%E5%B0%8F%E6%A0%A1%E6%AD%8C?authuser=0';
 
-const APP_VERSION = 'v1.6';
+const APP_VERSION = 'v1.7';
 const CHANGELOG = [
+  { version: 'v1.7', date: '2026-12-01', desc: '第二關詞卡更新：望遠鏡→南十字天文台、銀河→觀星、溫泉→四重溪溫泉、小菜園→食農教育、珊瑚→海生館；第二關加入「小組討論紀錄」（與第一關同步）；「一鍵組合」改為產生 Gemini 歌詞潤飾指令（討論紀錄＋天文＋食農＋海洋四部分），學生到 Gemini 修改後貼回完整歌詞；第三關繳交改為上傳到學生作品畫廊（st887105.github.io/20261129）並勾選確認，Gemini 分享連結仍必填。' },
   { version: 'v1.6', date: '2026-10-17', desc: '第三關繳交兩項皆必填：作品影片＋Gemini 對話分享連結（驗證 share.gemini.google 等格式）；新增「怎麼分享 Gemini 對話」三步驟說明；已上傳者按鈕改為「重新上傳（覆蓋原本的影片）」並先確認，上傳後清空選檔；移除 PBL 專題課程網站連結。' },
   { version: 'v1.5', date: '2026-10-17', desc: '第三關改回 Gemini 音樂創作（Gemini 已可生成人聲）：介紹三個必設定——長度「簡短」、人聲「自訂」、類型自選；指令產生器改為一段中文 Gemini 指令（含歌名、曲風、心情、演唱、樂器與歌詞）；新增 8 步驟說明，含生成後打開字幕、下載成影片；第三關改為必須上傳作品影片（mp4／webm／mov）才能過關，Gemini 分享連結改為選填。' },
   { version: 'v1.4.1', date: '2026-10-04', desc: '依 Suno 實測修正步驟：生成約 30 秒、每次出現 4 首（2 首 V6-MINI 完整版約 1 分鐘＋2 首 V6 PREVIEW 付費試聽），提醒只選 V6-MINI；貼上前先點欄位以免觸發快捷鍵跳頁；「⋯」選單確認有 Download 與 Share，提醒不要按 Publish；分享連結範例改為 suno.com/song/…。' },
@@ -647,7 +688,8 @@ const ANSWER_FIELDS = [
   { key: 'musicPrompt',    label: '曲風指令',     icon: '🪄', mono: true  },
   { key: 'songTitle',      label: '歌名',         icon: '🎵', mono: false },
   { key: 'songUrl',        label: '作品連結',     icon: '🔗', mono: false, url: true },
-  { key: 'songFileUrl',    label: '上傳作品',     icon: '💾', mono: false, url: true },
+  { key: 'songFileUrl',    label: '上傳作品(舊)', icon: '💾', mono: false, url: true },
+  { key: 'galleryUploaded', label: '已上傳畫廊',  icon: '🖼️', mono: false },
   { key: 'creationIdea',   label: '創作理念',     icon: '💡', mono: false },
   { key: 'easterEgg',      label: '歌詞彩蛋',     icon: '🥚', mono: false },
   { key: 'reflection',     label: '心得',         icon: '💭', mono: false }
@@ -869,6 +911,10 @@ function enterQuest(data) {
   ['sceneryNotes', 'lyricAstronomy', 'lyricFoodAgri', 'lyricOcean', 'fullLyrics',
    'songTitle', 'songUrl', 'creationIdea', 'easterEgg', 'reflection'].forEach(k => { $(k).value = data[k] || ''; });
   $('showcaseConsent').checked = String(data.showcaseConsent).toLowerCase() === 'true';
+  $('sceneryNotesRef').value = $('sceneryNotes').value;
+  $('galleryUploaded').checked = String(data.galleryUploaded).toLowerCase() === 'true' ||
+    recall('songQuest_gallery_' + data.ptcId) === '1' || (Number(data.currentStep) || 1) > 3;
+  $('lyricPrompt').value = ''; $('lyricPromptView').textContent = '（先寫好上面三區歌詞，再按「✨ 一鍵組合 Gemini 指令」）';
   renderUploadStatus();
   $('aiTool').value = 'Gemini';
   $('musicPrompt').value = data.musicPrompt || '';
@@ -925,6 +971,10 @@ function showStep(step) {
   document.querySelectorAll('.quest-step').forEach(el => el.classList.add('hidden'));
   $('step' + step).classList.remove('hidden');
   $('xpText').textContent = currentStudent ? (currentStudent.xp || 0) : 0;
+  if (step === 2) {
+    $('sceneryNotesRef').value = $('sceneryNotes').value;
+    if (['lyricAstronomy', 'lyricFoodAgri', 'lyricOcean'].every(id => lyricLen($(id).value) >= 40)) assembleLyrics(false);
+  }
   if (step === 3) buildPrompt();
   if (step === 4) renderSongPreview();
   if (step === 5) renderFinishSummary();
@@ -943,6 +993,7 @@ function collectCurrentFields() {
     className: currentStudent ? (currentStudent.className || '') : '',
     quizScore: Object.values(quizPassed).filter(Boolean).length + '/3',
     sceneryNotes: $('sceneryNotes').value,
+    galleryUploaded: $('galleryUploaded').checked ? 'true' : '',
     lyricAstronomy: $('lyricAstronomy').value,
     lyricFoodAgri: $('lyricFoodAgri').value,
     lyricOcean: $('lyricOcean').value,
@@ -1004,7 +1055,8 @@ function finishStep2(btn) {
   const short = [['lyricAstronomy', '天文'], ['lyricFoodAgri', '食農'], ['lyricOcean', '海洋']]
     .filter(([id]) => lyricLen($(id).value) < 40).map(([, n]) => n);
   if (short.length) { showToast(`「${short.join('、')}」歌詞至少要寫 40 個字`, 'error'); return; }
-  if (textLen('fullLyrics') < 20) assembleLyrics(false);
+  if (textLen('fullLyrics') < 20) { showToast('請先按「一鍵組合」到 Gemini 修改，再把完整歌詞貼到 ② 的框框', 'error'); $('fullLyrics').focus(); return; }
+  if (/請幫我|潤飾|輸出格式/.test($('fullLyrics').value)) { showToast('② 貼到的好像是「指令」，請貼 Gemini 改好的歌詞喔', 'error'); $('fullLyrics').focus(); return; }
   const total = lyricLen($('fullLyrics').value);
   if (total < 150) { refreshCounters(); showToast(`完整歌詞目前 ${total} 字，至少要 150 字才夠唱 1 分鐘`, 'error'); return; }
   buildPrompt();
@@ -1017,7 +1069,7 @@ function isGeminiShareUrl(u) {
 function finishStep3(btn) {
   if (!quizPassed.quiz2) { showToast('先答對上面的小測驗喔', 'error'); return; }
   if (textLen('songTitle') < 1) { showToast('請在 ⑤ 幫你的 AI 校歌取個歌名', 'error'); return; }
-  if (!(currentStudent && currentStudent.songFileUrl)) { showToast('① 請先上傳 Gemini 下載的作品影片', 'error'); return; }
+  if (!$('galleryUploaded').checked) { showToast('① 請先把作品影片上傳到學生作品畫廊，再勾選確認框', 'error'); return; }
   const url = $('songUrl').value.trim();
   if (!url) { showToast('② 請貼上 Gemini 對話分享連結', 'error'); $('songUrl').focus(); return; }
   if (!isGeminiShareUrl(url)) { showToast('② 連結格式不對，請貼上 https://share.gemini.google/… 的分享連結', 'error'); $('songUrl').focus(); return; }
@@ -1125,27 +1177,57 @@ function refreshCounters() {
 document.addEventListener('input', e => { if (e.target.matches('textarea')) refreshCounters(); });
 
 function assembleLyrics(manual) {
+  const notes = $('sceneryNotesRef').value.trim();
   const a = $('lyricAstronomy').value.trim();
   const f = $('lyricFoodAgri').value.trim();
   const o = $('lyricOcean').value.trim();
-  if (manual && $('fullLyrics').value.trim() && !confirm('要用三區的歌詞重新組合嗎？目前的完整歌詞會被取代。')) return;
-  $('fullLyrics').value =
-`[Verse 1｜車城本校・天文]
+  const short = [[a, '天文'], [f, '食農'], [o, '海洋']].filter(([t]) => lyricLen(t) < 40).map(([, n]) => n);
+  if (manual && short.length) { showToast(`「${short.join('、')}」歌詞至少要寫 40 個字，再按一鍵組合`, 'error'); return; }
+  $('lyricPrompt').value =
+`請幫我把下面的歌詞改寫成一首屏東縣車城國小的新校歌，讓句子更通順、更好唱。
+我是國小學生，這是我們小組討論後寫的四個部分：
+
+【第一部分：小組討論紀錄】
+${notes || '（無）'}
+
+【第二部分：車城本校・天文】
 ${a}
 
-[Verse 2｜溫泉分校・食農]
+【第三部分：溫泉分校・食農】
 ${f}
 
-[Verse 3｜射寮分校・海洋]
+【第四部分：射寮分校・海洋】
 ${o}
 
+改寫規則：
+1. 用繁體中文，詞語要國小學生看得懂，唸起來順口、好唱，可以押韻但不要勉強。
+2. 保留我們寫的地名和特色詞（例如南十字天文台、四重溪溫泉、海生館），不要改成別的地方。
+3. 參考小組討論紀錄裡的想法，讓歌詞更有家鄉的畫面。
+4. 每段主歌 3 到 4 句；最後寫一段 4 句的副歌，把天文、食農、海洋和「車城」都唱進去，可以參考原本校歌的「山川壯麗、海濤奔湧、美哉吾校」。
+5. 全部歌詞（不算段落標籤和標點）至少 150 字，大約唱 1 分鐘。
+
+輸出格式（只輸出歌詞，不要其他說明）：
+[Verse 1]
+（天文段）
+
+[Verse 2]
+（食農段）
+
+[Verse 3]
+（海洋段）
+
 [Chorus]
-山川壯麗 海濤奔湧
-星空 稻田 還有漁港
-車城 車城 我們的家
-美哉吾校 醉臥其中`;
-  if (manual) showToast('✨ 已組合！可以再自己修改副歌');
+（副歌）`;
+  $('lyricPromptView').textContent = $('lyricPrompt').value;
+  if (manual) showToast('✨ 已組合！按「📋 複製指令」貼到 Gemini');
 }
+
+// 小組討論紀錄：第一關與第二關的兩個框同步
+$('sceneryNotes').addEventListener('input', () => { $('sceneryNotesRef').value = $('sceneryNotes').value; });
+$('sceneryNotesRef').addEventListener('input', () => { $('sceneryNotes').value = $('sceneryNotesRef').value; refreshCounters(); });
+$('galleryUploaded').addEventListener('change', () => {
+  if (currentStudent) store('songQuest_gallery_' + currentStudent.ptcId, $('galleryUploaded').checked ? '1' : '');
+});
 
 /* =====================================================================
  * 第三關：曲風選擇與指令產生
@@ -1215,13 +1297,15 @@ function renderSongPreview() {
     <p class="text-slate-500 text-xs mt-1">${escapeHtml($('aiTool').value)} ・ ${escapeHtml(pickedText('genre', 'zh')[0])}</p>
     ${fileUrl ? `<div class="player-box mt-2"><iframe src="${escapeHtml(fileUrl)}" allow="autoplay" title="我的作品"></iframe></div>` : ''}
     ${url ? `<a class="btn btn-primary btn-sm mt-2" style="text-decoration:none" href="${escapeHtml(url)}" target="_blank" rel="noopener">▶ 開啟 Gemini 分享連結</a>` : ''}
-    ${!fileUrl && !url ? '<p class="hint mt-2">（作品存在老師平板，發表時由老師播放）</p>' : ''}
+    <a class="btn btn-ghost btn-sm mt-2" style="text-decoration:none" href="https://st887105.github.io/20261129/" target="_blank" rel="noopener">🖼️ 到學生作品畫廊看我的作品</a>
     <details class="mt-2"><summary class="text-sea font-bold" style="cursor:pointer">看我的歌詞</summary>
       <p class="whitespace-pre-wrap mt-2">${escapeHtml($('fullLyrics').value)}</p></details>`;
 }
+// v1.7：作品改上傳到學生作品畫廊，舊的上傳區已移除；保留函式供舊資料相容
 function renderUploadStatus() {
   const st = $('uploadStatus');
   const btn = $('uploadBtn');
+  if (!st) return;
   if (currentStudent && currentStudent.songFileUrl) {
     st.innerHTML = `✅ 已上傳：${escapeHtml(currentStudent.songFileName || '作品影片')}　<a href="${escapeHtml(safeUrl(currentStudent.songFileUrl))}" target="_blank" rel="noopener">觀看</a>`;
     if (btn && !btn.disabled) btn.innerHTML = '🔄 重新上傳（覆蓋原本的影片）';
